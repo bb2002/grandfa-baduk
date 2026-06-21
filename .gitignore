@@ -1,0 +1,39 @@
+# ── 의존성 ─────────────────────────────────────────────
+node_modules/
+
+# ── Cloudflare Wrangler 로컬 상태/캐시 ──────────────────
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# ── gstack 로컬 도구 로그/상태 ──────────────────────────
+.gstack/
+
+# ── 빌드 산출물 (npm run build:engine 으로 재생성) ──────
+public/js/engine-worker.js
+
+# ── 환경 변수 / 비밀 ────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── 로그 ────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ── macOS / 에디터 ──────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+.idea/
+.vscode/
+
+# ── 참고: 아래 대용량 자산은 기본적으로 "커밋"한다 ──────
+#   - public/models/*.part.*  (KataGo Human SL 모델 청크, ~94MB)
+#   - public/tfjs/*.wasm       (TF.js WASM 백엔드)
+#   재생성 스크립트가 없고 배포(./public)에 필수이므로 추적한다.
+#   레포를 가볍게 유지하려면(클론 후 수동 재다운로드 감수) 주석 해제:
+# public/models/*.part.*
+# public/tfjs/*.wasm

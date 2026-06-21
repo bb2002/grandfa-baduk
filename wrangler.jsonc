@@ -1,0 +1,13 @@
+{
+  // 할아버지 바둑 — Cloudflare Workers 설정
+  "name": "grandfa-baduk",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

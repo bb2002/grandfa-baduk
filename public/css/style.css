@@ -1,0 +1,236 @@
+/* 할아버지 바둑 — 큰 글씨, 큰 버튼, 고대비 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f6efdd;
+  --card: #fffdf6;
+  --ink: #25201a;
+  --ink-soft: #5d544a;
+  --primary: #2c6e49;
+  --primary-dark: #1f5436;
+  --danger: #b23a3a;
+  --line: #d8cdb6;
+  --shadow: 0 4px 14px rgba(60, 45, 20, 0.18);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  font-size: 20px;
+  color: var(--ink);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+.screen {
+  width: 100vw;
+  height: 100vh;
+  padding: 24px;
+}
+
+.screen-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.title { font-size: 64px; letter-spacing: -1px; }
+.subtitle { font-size: 28px; color: var(--ink-soft); }
+.title-sm { font-size: 42px; }
+
+.stack { display: flex; flex-direction: column; gap: 16px; align-items: stretch; min-width: 340px; }
+.stack-sm { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── 버튼 ── */
+.btn {
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 22px;
+  cursor: pointer;
+  transition: transform 0.05s, background 0.15s;
+}
+.btn:hover:not(:disabled) { background: #f3ecda; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+.btn-xl { font-size: 28px; padding: 20px 32px; }
+.btn-small { font-size: 17px; padding: 10px 14px; font-weight: 600; }
+.btn-danger-ghost { color: var(--danger); border-color: #e0bdbd; }
+
+/* ── 설정 화면 ── */
+.setup-card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 480px;
+}
+
+.setup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.setup-label { font-size: 24px; font-weight: 700; }
+
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper-btn {
+  font-size: 30px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  line-height: 1;
+  border-radius: 50%;
+}
+.stepper-value {
+  font-size: 28px;
+  font-weight: 800;
+  min-width: 110px;
+  text-align: center;
+}
+
+.toggle-group { display: flex; gap: 10px; }
+.toggle.selected {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary-dark);
+}
+
+.setup-note { font-size: 19px; color: var(--ink-soft); text-align: right; }
+
+/* ── 대국 화면 ── */
+.game-layout {
+  display: flex;
+  gap: 24px;
+  height: 100%;
+  align-items: stretch;
+}
+
+.board-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+#board {
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  touch-action: manipulation;
+}
+
+.panel {
+  width: 330px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  overflow-y: auto;
+}
+
+.status {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+}
+.status.alert { color: var(--danger); }
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.engine-status {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: #eaf3ec;
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.captures {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 19px;
+  background: #f3ecda;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.cap-item b { font-size: 23px; }
+
+.scoring-help { font-size: 20px; font-weight: 700; color: var(--primary-dark); line-height: 1.4; }
+
+.panel-foot {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.panel-foot .btn { flex: 1; white-space: nowrap; }
+
+/* ── 오버레이 ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(40, 30, 15, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay-card {
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 44px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  max-width: 560px;
+  text-align: center;
+}
+
+.overlay-message { font-size: 38px; font-weight: 800; line-height: 1.3; }
+.overlay-detail { font-size: 22px; color: var(--ink-soft); line-height: 1.5; white-space: pre-line; }
+.overlay-detail:empty { display: none; }

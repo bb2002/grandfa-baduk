@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>할아버지 바둑</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23dcb35c'/><circle cx='38' cy='40' r='17' fill='%23111'/><circle cx='63' cy='63' r='17' fill='%23fff' stroke='%23999'/></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- 홈 화면 -->
+  <section id="screen-home" class="screen screen-center">
+    <h1 class="title">🪨 할아버지 바둑</h1>
+    <p class="subtitle">바둑 한 판 두시지요</p>
+    <div id="engine-status-home" class="engine-status hidden"></div>
+    <div class="stack">
+      <button id="btn-new" class="btn btn-primary btn-xl">새 대국 두기</button>
+      <button id="btn-continue" class="btn btn-xl hidden">두던 판 이어두기</button>
+    </div>
+  </section>
+
+  <!-- 대국 설정 화면 -->
+  <section id="screen-setup" class="screen screen-center hidden">
+    <h2 class="title-sm">대국 준비</h2>
+
+    <div class="setup-card">
+      <div class="setup-row">
+        <div class="setup-label">상대 실력</div>
+        <div class="stepper">
+          <button id="level-down" class="btn stepper-btn" aria-label="실력 낮추기">−</button>
+          <div id="level-value" class="stepper-value">5급</div>
+          <button id="level-up" class="btn stepper-btn" aria-label="실력 높이기">＋</button>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <div class="setup-label">내 돌</div>
+        <div class="toggle-group" id="color-group">
+          <button data-color="1" class="btn toggle selected">⚫ 흑돌</button>
+          <button data-color="2" class="btn toggle">⚪ 백돌</button>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <div class="setup-label">접바둑</div>
+        <div class="stepper">
+          <button id="handicap-down" class="btn stepper-btn" aria-label="접바둑 줄이기">−</button>
+          <div id="handicap-value" class="stepper-value">호선</div>
+          <button id="handicap-up" class="btn stepper-btn" aria-label="접바둑 늘리기">＋</button>
+        </div>
+      </div>
+
+      <p id="komi-info" class="setup-note">덤: 백 6.5집</p>
+    </div>
+
+    <div class="stack">
+      <button id="btn-start" class="btn btn-primary btn-xl">대국 시작</button>
+      <button id="btn-setup-back" class="btn">← 돌아가기</button>
+    </div>
+  </section>
+
+  <!-- 대국 화면 -->
+  <section id="screen-game" class="screen hidden">
+    <div class="game-layout">
+      <div class="board-wrap">
+        <canvas id="board"></canvas>
+      </div>
+
+      <aside class="panel">
+        <div id="status" class="status">할아버지 차례입니다</div>
+
+        <div class="info-row">
+          <span id="info-level">상대: 5급</span>
+          <span id="info-move">1수</span>
+        </div>
+        <div id="engine-status-game" class="engine-status hidden"></div>
+
+        <div class="captures">
+          <div class="cap-item">⚫ 따낸 돌 <b id="cap-black">0</b></div>
+          <div class="cap-item">⚪ 따낸 돌 <b id="cap-white">0</b></div>
+        </div>
+
+        <button id="btn-confirm" class="btn btn-primary btn-xl" disabled>여기에 두기</button>
+
+        <div id="play-actions" class="stack-sm">
+          <button id="btn-undo" class="btn">한 수 무르기</button>
+          <button id="btn-pass" class="btn">한 수 쉬기</button>
+          <button id="btn-resign" class="btn btn-danger-ghost">기권하기</button>
+        </div>
+
+        <div id="scoring-actions" class="stack-sm hidden">
+          <p class="scoring-help">죽은 돌을 눌러서 ✕ 표시해 주세요</p>
+          <button id="btn-score-done" class="btn btn-primary">계가 확정</button>
+          <button id="btn-score-cancel" class="btn">대국 계속하기</button>
+        </div>
+
+        <div class="panel-foot">
+          <button id="btn-save-sgf" class="btn btn-small">기보 저장</button>
+          <button id="btn-sound" class="btn btn-small">🔊 소리 켬</button>
+          <button id="btn-home" class="btn btn-small">나가기</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 결과 / 확인 오버레이 -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div id="overlay-message" class="overlay-message"></div>
+      <div id="overlay-detail" class="overlay-detail"></div>
+      <div id="overlay-buttons" class="stack"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

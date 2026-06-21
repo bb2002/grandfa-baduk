@@ -1,0 +1,19 @@
+{
+  "name": "grandfa-baduk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build:engine": "esbuild engine/worker.ts --bundle --outfile=public/js/engine-worker.js --format=iife --target=es2022 --minify",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+    "@tensorflow/tfjs-backend-webgpu": "^4.22.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^6.0.3",
+    "wrangler": "^4"
+  }
+}
